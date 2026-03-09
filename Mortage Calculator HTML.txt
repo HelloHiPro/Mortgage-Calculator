@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortgage Calculator Wireframe</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f3f3;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+    .app {
+      width: 100%;
+      max-width: 460px;
+      background: #f7f7f7;
+      border: 4px solid #000;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+    .header {
+      border-bottom: 4px solid #000;
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .icon {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1;
+    }
+    .subtitle {
+      margin: 8px 0 0;
+      font-size: 18px;
+    }
+    .content {
+      padding: 24px;
+    }
+    .section {
+      margin-bottom: 24px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-number {
+      width: 54px;
+      height: 54px;
+      border: 4px solid #000;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .field {
+      display: flex;
+      min-height: 68px;
+      border: 4px solid #000;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    .field-label {
+      width: 44%;
+      border-right: 4px solid #000;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .field-controls {
+      flex: 1;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .value {
+      flex: 1;
+      text-align: center;
+      font-size: 20px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-btn, .dropdown-btn, .calc-btn, .option-btn, .toggle-btn {
+      border: 2px solid #000;
+      background: #fff;
+      cursor: pointer;
+      font: inherit;
+    }
+    .mini-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 24px;
+      line-height: 1;
+    }
+    .dropdown-wrap {
+      margin-bottom: 12px;
+    }
+    .dropdown-btn {
+      width: 100%;
+      min-height: 68px;
+      border: 4px solid #000;
+      border-radius: 14px;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+    }
+    .dropdown-value {
+      flex: 1;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+    }
+    .options {
+      border: 4px solid #000;
+      border-top: 0;
+      border-radius: 0 0 14px 14px;
+      overflow: hidden;
+      background: #fff;
+      display: none;
+    }
+    .options.open { display: block; }
+    .option-btn {
+      width: 100%;
+      padding: 14px 16px;
+      text-align: left;
+      border-width: 0;
+      border-top: 2px solid #000;
+      border-radius: 0;
+      font-size: 18px;
+    }
+    .option-btn:first-child { border-top: 0; }
+    .result-box {
+      border: 4px solid #000;
+      border-radius: 18px;
+      background: #fff;
+      padding: 18px;
+    }
+    .result-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .result-title {
+      font-size: 26px;
+    }
+    .result-amount {
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1;
+      margin-top: 6px;
+    }
+    .result-details {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 2px solid #ccc;
+    }
+    .toggle-btn, .result-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 22px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .interest-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 2px solid #000;
+      border-radius: 12px;
+      font-size: 18px;
+      display: none;
+    }
+    .interest-box.open { display: block; }
+    .result-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px solid #ccc;
+    }
+    .chart {
+      width: 120px;
+      height: 120px;
+      border: 4px solid #000;
+      border-radius: 50%;
+      position: relative;
+      flex-shrink: 0;
+      background: conic-gradient(#fff 0deg 360deg);
+    }
+    .chart::after {
+      content: "";
+      position: absolute;
+      inset: 18%;
+      background: #fff;
+      border: 4px solid #000;
+      border-radius: 50%;
+    }
+    .chart-label {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      background: #fff;
+      padding: 0 4px;
+      z-index: 2;
+    }
+    .button-row {
+      display: flex;
+      justify-content: center;
+      padding-top: 18px;
+    }
+    .calc-btn {
+      border-width: 4px;
+      border-radius: 18px;
+      padding: 16px 44px;
+      font-size: 30px;
+      font-weight: 700;
+    }
+    .mini-btn:active, .dropdown-btn:active, .calc-btn:active, .option-btn:active {
+      transform: translateY(2px);
+    }
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .header, .content { padding: 16px; }
+      h1 { font-size: 22px; }
+      .subtitle { font-size: 16px; }
+      .section-title { font-size: 22px; }
+      .field, .dropdown-btn { min-height: 60px; }
+      .field-label { font-size: 15px; padding: 10px 12px; }
+      .value, .dropdown-value { font-size: 17px; }
+      .result-title { font-size: 22px; }
+      .result-amount { font-size: 38px; }
+      .toggle-btn, .result-row { font-size: 18px; }
+      .chart { width: 96px; height: 96px; }
+      .calc-btn { font-size: 24px; padding: 14px 34px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <svg viewBox="0 0 64 64" class="icon" fill="none" stroke="black" stroke-width="3">
+        <path d="M10 28L32 10L54 28"></path>
+        <path d="M16 26V54H48V26"></path>
+        <path d="M28 54V38H36V54"></path>
+      </svg>
+      <div>
+        <h1>Mortgage Calculator</h1>
+        <p class="subtitle">Estimate your monthly payments</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="section">
+        <div class="section-head">
+          <div class="section-number">1.</div>
+          <div class="section-title">Personal Details</div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">Property Price</div>
+          <div class="field-controls">
+            <button class="mini-btn" onclick="changeValue('propertyPrice', -5000, 0)">−</button>
+            <div class="value" id="propertyPriceDisplay">£250,000</div>
+            <button class="mini-btn" onclick="changeValue('propertyPrice', 5000, 0)">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">Deposit</div>
+          <div class="field-controls">
+            <button class="mini-btn" onclick="changeValue('deposit', -1000, 0)">−</button>
+            <div class="value" id="depositDisplay">£25,000</div>
+            <button class="mini-btn" onclick="changeValue('deposit', 1000, 0)">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">Loan Term (years)</div>
+          <div class="field-controls">
+            <button class="mini-btn" onclick="changeValue('loanTerm', -1, 1)">−</button>
+            <div class="value" id="loanTermDisplay">25</div>
+            <button class="mini-btn" onclick="changeValue('loanTerm', 1, 1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div class="section-number">2.</div>
+          <div class="section-title">Mortgage Details</div>
+        </div>
+
+        <div class="dropdown-wrap">
+          <button class="dropdown-btn" onclick="toggleOptions('interestOptions')">
+            <div class="field-label">Interest Rate</div>
+            <div class="dropdown-value">
+              <span id="interestRateDisplay">5%</span>
+              <span>⌄</span>
+            </div>
+          </button>
+          <div class="options" id="interestOptions">
+            <button class="option-btn" onclick="setInterestRate(2)">2%</button>
+            <button class="option-btn" onclick="setInterestRate(3)">3%</button>
+            <button class="option-btn" onclick="setInterestRate(4)">4%</button>
+            <button class="option-btn" onclick="setInterestRate(5)">5%</button>
+            <button class="option-btn" onclick="setInterestRate(6)">6%</button>
+            <button class="option-btn" onclick="setInterestRate(7)">7%</button>
+          </div>
+        </div>
+
+        <div class="dropdown-wrap">
+          <button class="dropdown-btn" onclick="toggleOptions('mortgageOptions')">
+            <div class="field-label">Mortgage Type</div>
+            <div class="dropdown-value">
+              <span id="mortgageTypeDisplay">Fixed</span>
+              <span>⌄</span>
+            </div>
+          </button>
+          <div class="options" id="mortgageOptions">
+            <button class="option-btn" onclick="setMortgageType('Fixed')">Fixed</button>
+            <button class="option-btn" onclick="setMortgageType('Variable')">Variable</button>
+            <button class="option-btn" onclick="setMortgageType('Tracker')">Tracker</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div class="section-number">3.</div>
+          <div class="section-title">Calculate</div>
+        </div>
+
+        <div class="result-box">
+          <div class="result-top">
+            <div style="flex:1; min-width:0;">
+              <div class="result-title">Monthly Payment</div>
+              <div class="result-amount" id="monthlyPaymentDisplay">£0</div>
+
+              <div class="result-details">
+                <button class="toggle-btn" onclick="toggleInterestBox()">
+                  <span>Total Interest</span>
+                  <span id="interestToggleIcon">⌄</span>
+                </button>
+                <div class="interest-box" id="interestBox">Calculate to view</div>
+
+                <div class="result-row">
+                  <span>Total Cost</span>
+                  <span id="totalCostDisplay">£0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart" id="interestChart">
+              <div class="chart-label">Interest</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button class="calc-btn" onclick="calculateMortgage()">Calculate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      propertyPrice: 250000,
+      deposit: 25000,
+      loanTerm: 25,
+      interestRate: 5,
+      mortgageType: 'Fixed',
+      totalInterestOpen: false,
+      calculated: false,
+      results: {
+        monthlyPayment: 0,
+        totalInterest: 0,
+        totalCost: 0
+      }
+    };
+
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('en-GB', {
+        style: 'currency',
+        currency: 'GBP',
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    function render() {
+      document.getElementById('propertyPriceDisplay').textContent = formatCurrency(state.propertyPrice);
+      document.getElementById('depositDisplay').textContent = formatCurrency(state.deposit);
+      document.getElementById('loanTermDisplay').textContent = state.loanTerm;
+      document.getElementById('interestRateDisplay').textContent = state.interestRate + '%';
+      document.getElementById('mortgageTypeDisplay').textContent = state.mortgageType;
+
+      document.getElementById('monthlyPaymentDisplay').textContent = state.calculated
+        ? formatCurrency(state.results.monthlyPayment)
+        : '£0';
+
+      document.getElementById('totalCostDisplay').textContent = state.calculated
+        ? formatCurrency(state.results.totalCost)
+        : '£0';
+
+      const interestBox = document.getElementById('interestBox');
+      const interestToggleIcon = document.getElementById('interestToggleIcon');
+      interestBox.classList.toggle('open', state.totalInterestOpen);
+      interestToggleIcon.textContent = state.totalInterestOpen ? '⌃' : '⌄';
+      interestBox.textContent = state.calculated
+        ? formatCurrency(state.results.totalInterest)
+        : 'Calculate to view';
+
+      const chart = document.getElementById('interestChart');
+      const interestRatio = state.calculated && state.results.totalCost > 0
+        ? Math.min((state.results.totalInterest / state.results.totalCost) * 360, 360)
+        : 0;
+      chart.style.background = `conic-gradient(#000 0deg ${interestRatio}deg, #fff ${interestRatio}deg 360deg)`;
+    }
+
+    function changeValue(key, amount, min) {
+      state[key] = Math.max(min, state[key] + amount);
+      render();
+    }
+
+    function toggleOptions(id) {
+      document.getElementById('interestOptions').classList.remove('open');
+      document.getElementById('mortgageOptions').classList.remove('open');
+      const target = document.getElementById(id);
+      if (!target.dataset.wasOpen) {
+        target.classList.add('open');
+        target.dataset.wasOpen = 'true';
+      } else {
+        target.classList.remove('open');
+        target.dataset.wasOpen = '';
+      }
+      if (id === 'interestOptions' && target.classList.contains('open')) {
+        document.getElementById('mortgageOptions').dataset.wasOpen = '';
+      }
+      if (id === 'mortgageOptions' && target.classList.contains('open')) {
+        document.getElementById('interestOptions').dataset.wasOpen = '';
+      }
+    }
+
+    function setInterestRate(rate) {
+      state.interestRate = rate;
+      document.getElementById('interestOptions').classList.remove('open');
+      document.getElementById('interestOptions').dataset.wasOpen = '';
+      render();
+    }
+
+    function setMortgageType(type) {
+      state.mortgageType = type;
+      document.getElementById('mortgageOptions').classList.remove('open');
+      document.getElementById('mortgageOptions').dataset.wasOpen = '';
+      render();
+    }
+
+    function toggleInterestBox() {
+      state.totalInterestOpen = !state.totalInterestOpen;
+      render();
+    }
+
+    function calculateMortgage() {
+      const loanAmount = Math.max(state.propertyPrice - state.deposit, 0);
+      const monthlyRate = state.interestRate / 100 / 12;
+      const totalMonths = state.loanTerm * 12;
+
+      let monthlyPayment = 0;
+      if (loanAmount > 0 && totalMonths > 0) {
+        monthlyPayment = monthlyRate === 0
+          ? loanAmount / totalMonths
+          : (loanAmount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -totalMonths));
+      }
+
+      const totalCost = monthlyPayment * totalMonths;
+      const totalInterest = totalCost - loanAmount;
+
+      state.results = {
+        monthlyPayment,
+        totalCost,
+        totalInterest
+      };
+      state.calculated = true;
+      render();
+    }
+
+    document.addEventListener('click', function (event) {
+      const interestWrap = document.getElementById('interestOptions');
+      const mortgageWrap = document.getElementById('mortgageOptions');
+      const clickedDropdown = event.target.closest('.dropdown-wrap');
+      if (!clickedDropdown) {
+        interestWrap.classList.remove('open');
+        mortgageWrap.classList.remove('open');
+        interestWrap.dataset.wasOpen = '';
+        mortgageWrap.dataset.wasOpen = '';
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
